@@ -1,0 +1,137 @@
+/* Mendefinisikan variabel warna untuk mode terang (light) dan gelap (dark) */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #111111;
+    --button-bg: #f0f0f0;
+    --button-text: #111111;
+    --button-shadow: rgba(0, 0, 0, 0.1);
+    --grid-color: rgba(0, 0, 0, 0.05); /* Warna kotak-kotak terang */
+}
+
+[data-theme="dark"] {
+    --bg-color: #111111;
+    --text-color: #ffffff;
+    --button-bg: #222222;
+    --button-text: #ffffff;
+    --button-shadow: rgba(255, 255, 255, 0.1);
+    --grid-color: rgba(255, 255, 255, 0.05); /* Warna kotak-kotak gelap */
+}
+
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    
+    /* Menambahkan background kotak-kotak (grid) */
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px; /* Ukuran besar tiap kotak grid */
+    
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Transisi halus saat berganti tema */
+    transition: background-color 0.5s ease, color 0.5s ease;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Mengatur konten berada tepat di tengah (horizontal & vertikal) */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Membungkus teks dan link agar tersusun vertikal */
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px; /* Jarak antara teks utama dan link github */
+}
+
+/* Pengaturan teks agar besar dan menjadi fokus utama */
+.main-text {
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* Gaya untuk tombol GitHub */
+.github-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--bg-color); /* Warna teks tombol */
+    background-color: var(--text-color); /* Warna background tombol (kebalikan) */
+    text-decoration: none;
+    border-radius: 50px; /* Bentuk pil (pill) membulat */
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.5s ease, color 0.5s ease;
+    box-shadow: 0 4px 6px var(--button-shadow);
+}
+
+.github-btn:hover {
+    transform: translateY(-3px); /* Efek tombol terangkat */
+    box-shadow: 0 8px 15px var(--button-shadow);
+}
+
+.github-btn:active {
+    transform: translateY(0); /* Efek ditekan */
+    box-shadow: 0 3px 5px var(--button-shadow);
+}
+
+/* Gaya untuk tombol toggle tema di pojok kanan atas */
+.theme-toggle {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Transisi saat di-hover dan saat tema berubah */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px var(--button-shadow);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Logika untuk menyembunyikan/menampilkan ikon tema berdasarkan tema aktif (tanpa JS) */
+.icon-sun {
+    display: none;
+}
+.icon-moon {
+    display: block;
+}
+
+/* Di mode gelap, tampilkan matahari, sembunyikan bulan */
+[data-theme="dark"] .icon-sun {
+    display: block;
+}
+[data-theme="dark"] .icon-moon {
+    display: none;
+}
